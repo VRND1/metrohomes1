@@ -1,0 +1,149 @@
+.sidebar {
+  width: 200px;
+  background-color: #f9f9f9;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  border-right: 1px solid #e0e0e0;
+}
+
+.sidebar-item {
+  margin-bottom: 10px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.sidebar-item:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.sidebar-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #333;
+  transition: all 0.3s ease;
+  user-select: none;
+  outline: none;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+
+.sidebar-button:hover {
+  background-color: #f8f9fa;
+  color: #059669;
+}
+
+.sidebar-button:focus {
+  background-color: #e3f2fd;
+  color: #059669;
+  box-shadow: inset 0 0 0 2px #059669;
+}
+
+.sidebar-button:active {
+  background-color: #e8f5e8;
+  transform: translateY(1px);
+}
+
+.dropdown-icon {
+  color: #666;
+  font-size: 12px;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.dropdown-icon.rotated {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  background-color: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+  animation: slideDown 0.3s ease;
+  overflow: hidden;
+}
+
+.dropdown-item {
+  padding: 10px 16px 10px 24px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #495057;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid #e9ecef;
+  outline: none;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item:hover {
+  background-color: #e9ecef;
+  color: #059669;
+  padding-left: 28px;
+}
+
+.dropdown-item:focus {
+  background-color: #e3f2fd;
+  color: #059669;
+  padding-left: 28px;
+  box-shadow: inset 0 0 0 2px #059669;
+}
+
+.dropdown-item:active {
+  background-color: #d4edda;
+  transform: translateX(2px);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 300px;
+  }
+}
+
+/* Active state for sidebar items */
+.sidebar-item.active {
+  border-left: 4px solid #059669;
+}
+
+.sidebar-item.active .sidebar-button {
+  color: #059669;
+  background-color: #f0f9ff;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    border-right: none;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  
+  .sidebar-button {
+    padding: 15px 16px;
+  }
+  
+  .dropdown-item {
+    padding: 12px 16px 12px 24px;
+  }
+}

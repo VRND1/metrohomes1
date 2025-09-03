@@ -1,0 +1,425 @@
+/* Sell Page Styles */
+.sell-page {
+  min-height: 100vh;
+  background: white;
+}
+
+/* Hero Section */
+.sell-hero-section {
+  background: white;
+  color: #4a4a4a;
+  padding: 80px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.sell-hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+  opacity: 0.3;
+}
+
+.sell-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sell-hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  animation: fadeInUp 1s ease-out;
+  color: #5a5a5a;
+}
+
+.sell-hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+  opacity: 0.8;
+  animation: fadeInUp 1s ease-out 0.2s both;
+  color: #6a6a6a;
+}
+
+.add-property-btn {
+  background: linear-gradient(135deg, #ff9999 0%, #ff8080 100%);
+  color: white;
+  border: none;
+  padding: 20px 40px;
+  border-radius: 50px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 25px rgba(255, 153, 153, 0.4);
+  margin-bottom: 40px;
+  animation: fadeInUp 1s ease-out 0.4s both;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.add-property-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 35px rgba(255, 153, 153, 0.6);
+  background: linear-gradient(135deg, #ff8080 0%, #ff9999 100%);
+}
+
+.add-property-btn:active {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.add-property-btn svg {
+  font-size: 1.2rem;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-top: 40px;
+  animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+.hero-stats .stat {
+  text-align: center;
+}
+
+.hero-stats .stat h3 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #7a9c7a;
+}
+
+.hero-stats .stat p {
+  font-size: 1rem;
+  margin: 0;
+  opacity: 0.8;
+  color: #6a6a6a;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sell Form Section */
+.sell-form-section {
+  padding: 80px 20px;
+  background: white;
+}
+
+.form-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f0f0f0;
+}
+
+.form-container h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #5a5a5a;
+  margin-bottom: 10px;
+}
+
+.form-container > p {
+  text-align: center;
+  color: #7a7a7a;
+  margin-bottom: 40px;
+  font-size: 1.1rem;
+}
+
+.sell-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #5a5a5a;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 15px 20px;
+  border: 2px solid #e8e8e8;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background: #fafafa;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #ff9999;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(255, 153, 153, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #ff9999 0%, #ff8080 100%);
+  color: white;
+  border: none;
+  padding: 18px 30px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 15px rgba(255, 153, 153, 0.3);
+  margin-top: 20px;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 153, 153, 0.4);
+}
+
+/* Benefits Section */
+.benefits-section {
+  padding: 80px 20px;
+  background: white;
+}
+
+.benefits-section h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #5a5a5a;
+  margin-bottom: 50px;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.benefit-card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border: 1px solid #f0f0f0;
+}
+
+.benefit-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.benefit-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.benefit-card h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #5a5a5a;
+  margin-bottom: 15px;
+}
+
+.benefit-card p {
+  color: #7a7a7a;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+/* Contact Section */
+.contact-section {
+  padding: 80px 20px;
+  background: white;
+  color: #4a4a4a;
+  text-align: center;
+}
+
+.contact-section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #5a5a5a;
+}
+
+.contact-section > p {
+  font-size: 1.2rem;
+  margin-bottom: 50px;
+  opacity: 0.8;
+  color: #6a6a6a;
+}
+
+.contact-methods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.contact-method {
+  background: #fafafa;
+  padding: 40px 30px;
+  border-radius: 20px;
+  border: 1px solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+.contact-method:hover {
+  transform: translateY(-5px);
+  background: white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.contact-icon {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #ff9999;
+}
+
+.contact-method h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #5a5a5a;
+}
+
+.contact-method p {
+  font-size: 1.1rem;
+  opacity: 0.8;
+  color: #6a6a6a;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sell-hero-content h1 {
+    font-size: 2.5rem;
+  }
+  
+  .sell-hero-content p {
+    font-size: 1rem;
+  }
+  
+  .add-property-btn {
+    font-size: 1.1rem;
+    padding: 18px 35px;
+    margin-bottom: 30px;
+  }
+  
+  .hero-stats {
+    flex-direction: column;
+    gap: 30px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-container {
+    padding: 30px 20px;
+  }
+  
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .contact-methods {
+    grid-template-columns: 1fr;
+  }
+  
+  .stat-item h3 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sell-hero-section {
+    padding: 60px 15px;
+  }
+  
+  .sell-hero-content h1 {
+    font-size: 2rem;
+  }
+  
+  .add-property-btn {
+    font-size: 1rem;
+    padding: 16px 30px;
+    margin-bottom: 25px;
+  }
+  
+  .hero-stats .stat h3 {
+    font-size: 2rem;
+  }
+  
+  .sell-form-section {
+    padding: 60px 15px;
+  }
+  
+  .form-container h2,
+  .benefits-section h2,
+  .contact-section h2 {
+    font-size: 2rem;
+  }
+  
+  .benefit-card,
+  .contact-method {
+    padding: 30px 20px;
+  }
+  
+  .benefits-section,
+  .contact-section {
+    padding: 60px 15px;
+  }
+}

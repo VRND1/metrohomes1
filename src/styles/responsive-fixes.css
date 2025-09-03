@@ -1,0 +1,369 @@
+/* Comprehensive Responsive Fixes for All Pages */
+
+/* Fix zoom issues and ensure proper scaling */
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  width: 100%;
+  min-width: 320px;
+}
+
+/* Universal page wrapper fixes */
+.page-wrapper,
+.page-container,
+.page-content {
+  width: 100%;
+  overflow-x: hidden;
+  min-width: 320px;
+}
+
+/* Fix for all hero sections */
+.hero,
+.hero-section,
+.hero-content,
+.hero-overlay {
+  width: 100%;
+  overflow: hidden;
+}
+
+.hero h1,
+.hero-section h1,
+.hero-content h1,
+.hero-overlay h1 {
+  font-size: clamp(2rem, 6vw, 4rem) !important;
+  line-height: 1.2;
+}
+
+.hero p,
+.hero-section p,
+.hero-content p,
+.hero-overlay p {
+  font-size: clamp(1rem, 2.5vw, 1.3rem) !important;
+  max-width: min(700px, 90vw) !important;
+}
+
+/* Fix for all property cards */
+.property-card,
+.card,
+.property-item {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Fix for all grids */
+.grid,
+.properties-grid,
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  width: 100%;
+}
+
+/* Fix for all containers */
+.container,
+.section,
+.content-section {
+  width: 100%;
+  max-width: 100%;
+  padding: clamp(1rem, 3vw, 2rem);
+  margin: 0 auto;
+}
+
+/* Fix for all forms */
+.form,
+.search-form,
+.filter-form {
+  width: 100%;
+  max-width: 100%;
+}
+
+.form input,
+.form select,
+.form textarea,
+.search-input,
+.filter-input {
+  width: 100%;
+  max-width: 100%;
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+  padding: clamp(0.5rem, 2vw, 1rem);
+}
+
+/* Fix for all buttons */
+.btn,
+.button,
+.action-btn {
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  padding: clamp(0.5rem, 2vw, 1rem) clamp(1rem, 3vw, 2rem);
+  white-space: nowrap;
+}
+
+/* Fix for all images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Fix for all text elements */
+h1, h2, h3, h4, h5, h6 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(2rem, 6vw, 4rem); }
+h2 { font-size: clamp(1.5rem, 5vw, 3rem); }
+h3 { font-size: clamp(1.25rem, 4vw, 2.5rem); }
+h4 { font-size: clamp(1.1rem, 3vw, 2rem); }
+
+p, span, div {
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+  line-height: 1.6;
+}
+
+/* Fix for all spacing */
+.section,
+.content-section,
+.page-section {
+  padding: clamp(2rem, 5vw, 4rem) 0;
+}
+
+.section-sm {
+  padding: clamp(1rem, 3vw, 2rem) 0;
+}
+
+.section-lg {
+  padding: clamp(3rem, 7vw, 6rem) 0;
+}
+
+/* Fix for all margins and paddings */
+.margin,
+.padding {
+  margin: clamp(0.5rem, 2vw, 1rem);
+  padding: clamp(0.5rem, 2vw, 1rem);
+}
+
+.margin-lg,
+.padding-lg {
+  margin: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+/* Fix for all borders and shadows */
+.border,
+.shadow {
+  border-radius: clamp(4px, 1vw, 8px);
+  box-shadow: 0 clamp(2px, 1vw, 4px) clamp(8px, 2vw, 16px) rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile-first responsive breakpoints */
+@media (max-width: 1200px) {
+  .container {
+    max-width: 100%;
+    padding: 0 clamp(1rem, 3vw, 2rem);
+  }
+}
+
+@media (max-width: 992px) {
+  .grid,
+  .properties-grid,
+  .cards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: clamp(0.8rem, 2.5vw, 1.5rem);
+  }
+  
+  .hero h1,
+  .hero-section h1,
+  .hero-content h1,
+  .hero-overlay h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid,
+  .properties-grid,
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: clamp(1rem, 3vw, 1.5rem);
+  }
+  
+  .hero h1,
+  .hero-section h1,
+  .hero-content h1,
+  .hero-overlay h1 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem) !important;
+  }
+  
+  .hero p,
+  .hero-section p,
+  .hero-content p,
+  .hero-overlay p {
+    font-size: clamp(0.9rem, 2.2vw, 1.1rem) !important;
+  }
+  
+  .container,
+  .section,
+  .content-section {
+    padding: clamp(0.8rem, 2.5vw, 1.5rem);
+  }
+  
+  .btn,
+  .button,
+  .action-btn {
+    padding: clamp(0.4rem, 1.8vw, 0.8rem) clamp(0.8rem, 2.5vw, 1.5rem);
+    font-size: clamp(0.7rem, 1.8vw, 0.9rem);
+  }
+}
+
+@media (max-width: 576px) {
+  .hero h1,
+  .hero-section h1,
+  .hero-content h1,
+  .hero-overlay h1 {
+    font-size: clamp(1.3rem, 3.5vw, 2rem) !important;
+  }
+  
+  .hero p,
+  .hero-section p,
+  .hero-content p,
+  .hero-overlay p {
+    font-size: clamp(0.8rem, 2vw, 1rem) !important;
+  }
+  
+  .container,
+  .section,
+  .content-section {
+    padding: clamp(0.5rem, 2vw, 1rem);
+  }
+  
+  .btn,
+  .button,
+  .action-btn {
+    padding: clamp(0.3rem, 1.5vw, 0.6rem) clamp(0.6rem, 2vw, 1rem);
+    font-size: clamp(0.6rem, 1.6vw, 0.8rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1,
+  .hero-section h1,
+  .hero-content h1,
+  .hero-overlay h1 {
+    font-size: clamp(1.1rem, 3vw, 1.5rem) !important;
+  }
+  
+  .hero p,
+  .hero-section p,
+  .hero-content p,
+  .hero-overlay p {
+    font-size: clamp(0.7rem, 1.8vw, 0.9rem) !important;
+  }
+  
+  .container,
+  .section,
+  .content-section {
+    padding: clamp(0.3rem, 1.5vw, 0.8rem);
+  }
+  
+  .btn,
+  .button,
+  .action-btn {
+    padding: clamp(0.25rem, 1.2vw, 0.5rem) clamp(0.5rem, 1.8vw, 0.8rem);
+    font-size: clamp(0.5rem, 1.4vw, 0.7rem);
+  }
+}
+
+/* Landscape orientation fixes */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero,
+  .hero-section {
+    min-height: 60vh;
+  }
+  
+  .section,
+  .content-section {
+    padding: clamp(1rem, 3vw, 2rem) 0;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Fix for iOS Safari */
+@supports (-webkit-touch-callout: none) {
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  input,
+  textarea,
+  select {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+/* Fix for Android Chrome */
+@supports (-webkit-appearance: none) {
+  body {
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
+/* Ensure proper touch targets on mobile */
+@media (max-width: 768px) {
+  .btn,
+  .button,
+  .action-btn,
+  .nav-link,
+  .menu-item {
+    min-height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Fix for flexbox issues on older browsers */
+.flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.flex-item {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Fix for CSS Grid fallback */
+@supports not (display: grid) {
+  .grid,
+  .properties-grid,
+  .cards-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .grid > *,
+  .properties-grid > *,
+  .cards-grid > * {
+    flex: 1 1 300px;
+    min-width: 0;
+  }
+}

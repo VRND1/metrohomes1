@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Responsive Test - Metro Homes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: clamp(1rem, 3vw, 2rem);
+        }
+        
+        .test-hero {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: clamp(2rem, 5vw, 4rem);
+            text-align: center;
+            border-radius: clamp(8px, 2vw, 16px);
+            margin-bottom: clamp(2rem, 5vw, 4rem);
+        }
+        
+        .test-hero h1 {
+            font-size: clamp(2rem, 6vw, 4rem);
+            margin-bottom: clamp(1rem, 3vw, 2rem);
+        }
+        
+        .test-hero p {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            max-width: min(700px, 90vw);
+            margin: 0 auto;
+        }
+        
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+            gap: clamp(1rem, 3vw, 2rem);
+            margin-bottom: clamp(2rem, 5vw, 4rem);
+        }
+        
+        .test-card {
+            background: white;
+            padding: clamp(1rem, 3vw, 2rem);
+            border-radius: clamp(8px, 2vw, 16px);
+            box-shadow: 0 clamp(2px, 1vw, 4px) clamp(8px, 2vw, 16px) rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .test-card h3 {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            margin-bottom: clamp(0.5rem, 2vw, 1rem);
+            color: #333;
+        }
+        
+        .test-card p {
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            color: #666;
+            margin-bottom: clamp(1rem, 3vw, 2rem);
+        }
+        
+        .test-btn {
+            background: #3498db;
+            color: white;
+            padding: clamp(0.5rem, 2vw, 1rem) clamp(1rem, 3vw, 2rem);
+            border: none;
+            border-radius: clamp(4px, 1vw, 8px);
+            font-size: clamp(0.8rem, 2vw, 1rem);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .test-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .screen-info {
+            background: #f8f9fa;
+            padding: clamp(1rem, 3vw, 2rem);
+            border-radius: clamp(8px, 2vw, 16px);
+            text-align: center;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .test-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .test-container {
+                padding: clamp(0.5rem, 2vw, 1rem);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-hero">
+            <h1>Responsive Design Test</h1>
+            <p>This page demonstrates the responsive design fixes applied to Metro Homes. Resize your browser window or view on different devices to see the responsive behavior.</p>
+        </div>
+        
+        <div class="test-grid">
+            <div class="test-card">
+                <h3>Desktop View</h3>
+                <p>On desktop screens (1200px+), you'll see a full-width layout with optimal spacing and typography.</p>
+                <button class="test-btn">Learn More</button>
+            </div>
+            
+            <div class="test-card">
+                <h3>Tablet View</h3>
+                <p>On tablet screens (768px-1199px), the layout adapts with adjusted spacing and responsive grids.</p>
+                <button class="test-btn">Learn More</button>
+            </div>
+            
+            <div class="test-card">
+                <h3>Mobile View</h3>
+                <p>On mobile screens (320px-767px), the layout becomes single-column with mobile-optimized spacing.</p>
+                <button class="test-btn">Learn More</button>
+            </div>
+        </div>
+        
+        <div class="screen-info">
+            <strong>Current Screen Size:</strong> <span id="screen-size"></span><br>
+            <strong>Viewport Width:</strong> <span id="viewport-width"></span><br>
+            <strong>Device Type:</strong> <span id="device-type"></span>
+        </div>
+    </div>
+    
+    <script>
+        function updateScreenInfo() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            
+            document.getElementById('screen-size').textContent = `${width} × ${height}`;
+            document.getElementById('viewport-width').textContent = `${width}px`;
+            
+            let deviceType = 'Desktop';
+            if (width <= 480) deviceType = 'Mobile';
+            else if (width <= 768) deviceType = 'Large Mobile';
+            else if (width <= 992) deviceType = 'Tablet';
+            else if (width <= 1200) deviceType = 'Small Desktop';
+            
+            document.getElementById('device-type').textContent = deviceType;
+        }
+        
+        // Update on load and resize
+        updateScreenInfo();
+        window.addEventListener('resize', updateScreenInfo);
+        
+        // Prevent zoom on double tap (iOS)
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>

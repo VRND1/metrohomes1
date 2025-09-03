@@ -1,0 +1,275 @@
+/* Base tokens */
+:root {
+  --header-bg: #ffffff;
+  --text: #222;
+  --muted: #6b7280;
+  --primary: #111827;
+  --ring: rgba(0,0,0,.08);
+  --shadow: 0 6px 20px rgba(0,0,0,.08);
+  --radius: 12px;
+}
+
+/* Reset-ish */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+button {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--header-bg);
+  box-shadow: var(--shadow);
+}
+
+/* GRID: row 1 = logo | spacer | controls; row 2 = nav-links (mobile) */
+.main-nav {
+  display: grid;
+  grid-template-columns: auto 1fr auto; /* logo | flexible | controls */
+  grid-auto-rows: minmax(56px, auto);
+  align-items: center;
+  gap: .75rem;
+  padding: .6rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Brand */
+.logo {
+  grid-column: 1;
+  grid-row: 1;               /* ensure row 1 */
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  border-radius: var(--radius);
+  padding: .25rem .35rem;
+}
+.logo:hover { background: rgba(0,0,0,0.04); }
+.logo-icon { font-size: 1.5rem; line-height: 1; }
+.logo-text { display: grid; line-height: 1; }
+.logo-title { font-weight: 800; color: var(--primary); }
+.logo-subtitle { font-size: .8rem; color: var(--muted); }
+
+/* Controls on the right (hamburger on mobile, auth on desktop) */
+.nav-right {
+  grid-column: 3;
+  grid-row: 1;               /* ensure row 1 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .5rem;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .main-nav {
+    grid-auto-rows: 64px;
+    padding: .7rem 1.25rem;
+  }
+}
+
+
+/* Hamburger */
+.hamburger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--ring);
+}
+.hamburger:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+
+/* Primary nav list — mobile: full width on row 2 */
+.nav-links {
+  grid-column: 1 / -1;
+  grid-row: 2;               /* 👈 live on row 2 by default (mobile) */
+  display: none;
+  flex-direction: column;
+  gap: .25rem;
+  width: 100%;
+  padding: .5rem 0;
+  border-top: 1px solid var(--ring);
+}
+.nav-links.open { display: flex; }
+
+.nav-links li,
+.user-menu li { list-style: none; }
+
+/* Links */
+.link-like {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .6rem .65rem;
+  border-radius: 10px;
+  text-align: left;
+  width: 100%;
+}
+.link-like:hover { background: rgba(0,0,0,.04); }
+
+/* Dropdowns behave like accordions on mobile */
+.dropdown { width: 100%; position: relative; }
+.dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  width: 100%;
+  padding: .6rem .65rem;
+  border-radius: 10px;
+}
+.nav-dropdown-arrow { transition: transform .22s ease; margin-left: .35rem; }
+.nav-dropdown-arrow.disabled { opacity: .25; transform: none !important; }
+
+.dropdown-menu {
+  display: none;
+  flex-direction: column;
+  gap: .1rem;
+  padding: .3rem;
+  margin: .2rem 0 .4rem .5rem;
+  border-left: 2px solid var(--ring);
+  background: transparent;
+}
+.dropdown.open > .dropdown-menu { display: flex; }
+
+/* Add listing */
+.add-listing-nav-item { width: 100%; }
+.add-listing-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .65rem .8rem;
+  background: #111827;
+  color: #fff;
+  border-radius: 10px;
+  width: 100%;
+}
+.add-listing-btn:hover { filter: brightness(0.95); }
+
+/* Auth area (desktop only in row 1, right) */
+.auth-area {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+.auth-buttons {
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+}
+
+.signup-btn,
+.login-btn {
+  padding: .55rem .9rem;
+  border-radius: 10px;
+  border: 1px solid var(--ring);
+}
+.login-btn { display: inline-flex; align-items: center; gap: .4rem; }
+
+/* User dropdown */
+.user-dropdown { position: relative; }
+.user-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  border: 1px solid var(--ring);
+  background: #fff;
+  padding: .45rem .7rem;
+  border-radius: 10px;
+}
+.user-name { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 220px;
+  background: #fff;
+  border: 1px solid var(--ring);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: .4rem;
+  display: none;
+  z-index: 20;
+}
+.user-dropdown.open .user-menu { display: flex; flex-direction: column; }
+.menu-icon { margin-right: .5rem; }
+
+/* Mobile-only blocks inside the menu */
+.auth-links, .user-links {
+  display: grid;
+  gap: .5rem;
+  padding-top: .5rem;
+  border-top: 1px solid var(--ring);
+}
+.auth-links .signup-btn,
+.auth-links .login-btn { width: 100%; }
+
+/* -------- Desktop styles -------- */
+@media (min-width: 1024px) {
+  .main-nav {
+    grid-template-columns: auto 1fr auto; /* logo | nav | controls */
+    grid-auto-rows: 64px;
+    padding: .7rem 1.25rem;
+  }
+
+  /* 👉 Force links into ROW 1, COL 2 on desktop */
+  .nav-links {
+    grid-column: 2;
+    grid-row: 1;                           /* 👈 this is the key fix */
+    display: inline-flex !important;
+    flex-direction: row;
+    align-items: center;
+    gap: .35rem 1rem;
+    width: auto;
+    border-top: 0;
+    padding: 0;
+  }
+
+  .hamburger { display: none; }            /* hide burger on desktop */
+
+  /* Dropdown menus as popovers */
+  .dropdown { width: auto; }
+  .dropdown-toggle { width: auto; padding: .55rem .7rem; }
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 220px;
+    padding: .4rem;
+    margin: 0;
+    border: 1px solid var(--ring);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    background: #fff;
+    display: none;
+    z-index: 20;
+    border-left: 0;
+  }
+  .dropdown.open > .dropdown-menu { display: flex; }
+
+  .add-listing-nav-item { width: auto; }
+  .add-listing-btn { width: auto; }
+}
+
+/* Focus styles */
+.dropdown-toggle:focus-visible,
+.link-like:focus-visible,
+.add-listing-btn:focus-visible,
+.user-toggle:focus-visible,
+.signup-btn:focus-visible,
+.login-btn:focus-visible,
+.hamburger:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
